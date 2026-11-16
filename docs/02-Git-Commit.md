@@ -30,6 +30,16 @@ git add .
 
 Menyiapkan seluruh perubahan yang berada di direktori saat ini dan subdirektorinya, termasuk file baru yang tidak diabaikan oleh Git.
 
+### Melihat daftar file yang akan ditambahkan
+
+```bash
+git add --dry-run .
+```
+
+Menampilkan file yang akan diproses oleh `git add` tanpa benar-benar memasukkannya ke staging area.
+
+Perintah ini berguna untuk memeriksa file sebelum melakukan staging, terutama pada proyek yang memiliki banyak file.
+
 ## 2. Git Commit
 
 Perintah `git commit` digunakan untuk menyimpan perubahan yang sudah berada di staging area ke dalam riwayat repository lokal.
@@ -46,6 +56,49 @@ Keterangan:
 - `"Add personal introduction"` merupakan pesan yang menjelaskan perubahan.
 
 Pesan commit dapat disesuaikan dengan perubahan yang dilakukan.
+
+### Melihat ringkasan perubahan yang sudah di-stage
+
+```bash
+git diff --cached --stat
+```
+
+Menampilkan ringkasan perubahan yang berada di staging area, seperti jumlah file yang berubah serta jumlah baris yang ditambahkan dan dihapus.
+
+### Memeriksa kesalahan whitespace
+
+```bash
+git diff --cached --check
+```
+
+Memeriksa masalah whitespace pada perubahan yang sudah di-stage, seperti trailing whitespace dan baris kosong tambahan di akhir file.
+
+Jika tidak ditemukan masalah, perintah ini tidak menghasilkan output.
+
+### Melihat status staging secara singkat
+
+```bash
+git status --short
+```
+
+Menampilkan status file dengan format singkat.
+
+Beberapa kode yang sering ditemukan:
+
+| Kode | Arti |
+|---|---|
+| `A ` | File baru sudah di-stage |
+| ` M` | File dimodifikasi, belum di-stage |
+| `M ` | File dimodifikasi dan sudah di-stage |
+| `??` | File belum di-track Git |
+
+Contoh:
+
+```text
+A  about-me.md
+M  README.md
+?? notes.txt
+```
 
 ## 3. Git Push
 
@@ -90,10 +143,63 @@ Penjelasan:
 4. `git commit` menyimpan perubahan ke riwayat lokal.
 5. `git push` mengirim commit ke GitHub.
 
-## 5. Catatan Penting
+## 5. Memverifikasi Commit
+
+Setelah membuat commit, lakukan pemeriksaan untuk memastikan perubahan sudah tersimpan dengan benar.
+
+### Melihat commit terakhir
+
+```bash
+git log -1 --oneline
+```
+
+Menampilkan satu commit terakhir dalam format ringkas, termasuk hash dan pesan commit.
+
+### Memeriksa status repository
+
+```bash
+git status
+```
+
+Contoh ketika commit lokal belum dikirim ke GitHub:
+
+```text
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+nothing to commit, working tree clean
+```
+
+Artinya:
+- Repository sedang berada di branch `main`.
+- Terdapat satu commit lokal yang belum dikirim ke remote.
+- Tidak ada perubahan yang tertinggal di working tree.
+
+Setelah menjalankan `git push`, periksa kembali dengan:
+
+```bash
+git status
+```
+
+Jika berhasil tersinkron, akan muncul:
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+Artinya repository lokal sudah sama dengan remote repository.
+
+## 6. Catatan Penting
 
 - `git add` tidak langsung mengirim perubahan ke GitHub.
 - `git commit` menyimpan perubahan di repository lokal.
 - `git push` mengirim commit ke remote repository.
 - Commit hanya menyertakan perubahan yang sudah dimasukkan ke staging area.
 - Gunakan pesan commit yang singkat, jelas, dan menggambarkan perubahan yang dilakukan.
+- Gunakan `git add --dry-run .` untuk memeriksa file sebelum staging.
+- Gunakan `git diff --cached --stat` untuk melihat ringkasan perubahan yang sudah di-stage.
+- Gunakan `git diff --cached --check` sebelum commit untuk memeriksa masalah whitespace.
+- Gunakan `git log -1 --oneline` untuk memeriksa commit terakhir.
+- Pastikan `git status` menunjukkan working tree bersih dan branch sudah tersinkron setelah push.

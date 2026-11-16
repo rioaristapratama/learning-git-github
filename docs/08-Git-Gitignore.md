@@ -88,7 +88,65 @@ Hasilnya:
 - `error.log` diabaikan oleh pola `*.log`.
 - `important.log` tetap muncul sebagai file yang belum dilacak karena dikecualikan menggunakan `!important.log`.
 
-## 6. Hal yang Perlu Diperhatikan
+## 6. Memeriksa File yang Belum Dilacak dan Tidak Diabaikan
+
+Gunakan perintah:
+
+```bash
+git ls-files --others --exclude-standard
+```
+
+Perintah ini menampilkan file yang belum dilacak Git (*untracked files*) dan tidak termasuk file yang diabaikan berdasarkan aturan `.gitignore`.
+
+Perintah ini berguna untuk mengetahui file apa saja yang berpotensi masuk ke repository jika menjalankan `git add .`.
+
+Contoh hasil:
+
+```text
+important.log
+```
+
+Artinya, `important.log` belum dilacak Git dan tidak diabaikan karena dikecualikan dari pola `*.log`.
+
+Perbedaan beberapa kondisi file:
+
+| Kondisi | Keterangan |
+|---|---|
+| Tracked | File sudah dilacak Git |
+| Untracked | File belum dilacak Git |
+| Ignored | File diabaikan berdasarkan aturan Git |
+
+## 7. Memeriksa Aturan Pengabaian pada Proyek
+
+Pada proyek yang memiliki banyak folder, aturan `.gitignore` bisa berasal dari beberapa file `.gitignore`.
+
+Contohnya, proyek Laravel dapat memiliki `.gitignore` di direktori utama dan di dalam folder `backend/`.
+
+Gunakan:
+
+```bash
+git check-ignore -v backend/.env
+git check-ignore -v backend/vendor
+git check-ignore -v backend/node_modules
+```
+
+Contoh hasil:
+
+```text
+backend/.gitignore:3:.env backend/.env
+backend/.gitignore:21:/vendor backend/vendor
+backend/.gitignore:15:/node_modules backend/node_modules
+```
+
+Keterangan:
+- `backend/.gitignore` menunjukkan file aturan yang digunakan.
+- Angka menunjukkan nomor baris aturan.
+- `.env`, `/vendor`, dan `/node_modules` merupakan pola pengabaian.
+- Bagian terakhir menunjukkan file atau folder yang diperiksa.
+
+Dengan cara ini, kita dapat memastikan bahwa file konfigurasi sensitif dan folder dependensi tidak ikut masuk ke repository.
+
+## 8. Hal yang Perlu Diperhatikan
 
 `.gitignore` tidak otomatis menghentikan pelacakan file yang sebelumnya sudah masuk ke repository.
 
@@ -102,10 +160,12 @@ git rm --cached nama-file
 
 Kemudian commit perubahan tersebut.
 
-## 7. Catatan Penting
+## 9. Catatan Penting
 
 - `.gitignore` membantu menjaga repository tetap rapi.
 - File sensitif seperti `.env` sebaiknya tidak diunggah ke GitHub.
 - Gunakan wildcard untuk mengabaikan kelompok file dengan pola tertentu.
 - Gunakan `!` untuk mengecualikan file dari aturan pengabaian.
 - Periksa aturan yang berlaku menggunakan `git check-ignore -v`.
+- Gunakan `git ls-files --others --exclude-standard` untuk melihat file yang belum dilacak dan tidak diabaikan Git.
+- Periksa kembali aturan `.gitignore` sebelum menjalankan `git add .`.

@@ -136,3 +136,87 @@ untuk membuang perubahan pada `README.md` yang belum di-commit.
 - Perubahan yang disimpan dapat dikembalikan kapan saja selama entri stash masih tersedia.
 - Gunakan `git stash -u` jika ingin menyertakan file untracked.
 - Perhatikan perbedaan `pop` dan `apply` sebelum menggunakannya.
+
+## 10. Memberi Nama pada Stash
+
+Jika memiliki beberapa perubahan yang disimpan, kita dapat memberikan pesan agar lebih mudah mengenalinya.
+
+Gunakan:
+
+```bash
+git stash push -m "pesan perubahan"
+```
+
+Contoh:
+
+```bash
+git stash push -m "perbaikan tampilan profil"
+```
+
+Pesan tersebut akan muncul ketika menjalankan:
+
+```bash
+git stash list
+```
+
+Contoh hasil:
+
+```text
+stash@{0}: On main: perbaikan tampilan profil
+```
+
+## 11. Melihat Isi Stash
+
+Untuk melihat ringkasan perubahan dalam stash:
+
+```bash
+git stash show stash@{0}
+```
+
+Untuk melihat detail perubahan:
+
+```bash
+git stash show -p stash@{0}
+```
+
+Opsi `-p` menampilkan perbedaan perubahan secara lebih lengkap (*patch*).
+
+## 12. Menggunakan Stash Tertentu
+
+Jika terdapat beberapa stash, kita dapat memilih entri yang ingin dikembalikan.
+
+Contoh:
+
+```bash
+git stash apply 'stash@{0}'
+```
+
+Perintah tersebut mengembalikan perubahan dari stash paling atas tanpa menghapus entri stash.
+
+Untuk menghapus stash tertentu:
+
+```bash
+git stash drop 'stash@{0}'
+```
+
+Perhatikan nomor indeks stash karena `stash@{0}` merupakan entri terbaru. Nomornya dapat berubah setelah stash ditambahkan atau dihapus.
+
+## 13. Membuat Branch dari Stash
+
+Kita juga dapat membuat branch baru sekaligus menerapkan perubahan dari stash.
+
+Gunakan:
+
+```bash
+git stash branch nama-branch 'stash@{0}'
+```
+
+Contoh:
+
+```bash
+git stash branch feature/perbaikan-profil 'stash@{0}'
+```
+
+Git akan membuat branch baru dari kondisi commit saat stash dibuat, kemudian menerapkan perubahan yang tersimpan.
+
+Jika proses berhasil, entri stash yang digunakan akan dihapus.
